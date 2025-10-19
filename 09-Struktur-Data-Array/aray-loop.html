@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>array & perulangan</title>
+</head>
+<body>
+    <script>
+        // Membuat array
+        let buah = ["Pisang", "Apel", "Jeruk", "Mangga"];
+
+        // Menggunakan perulangan for untuk menampilkan isi array
+        for (let i = 0; i < buah.length; i++) {
+            document.write("ini buah ke-" + (i+1) + " : " + buah[i] + "<br>");
+        }
+
+        // menggunakan foreach
+        document.write("<br> menggunakan foreach <br>");
+
+        buah.forEach((data , index) => {
+            document.write(index+1 + data + "<br>");
+        })
+    </script>
+</body>
+</html>
