@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>contoh contoh dom</title>
+</head>
+<body>
+   <div id="tutorial"></div>
+
+   <script>
+      // DOM Selection
+      const tutorialDiv = document.getElementById('tutorial');
+
+      // Manipulasi DOM
+      tutorialDiv.innerHTML = '<h1>Selamat Datang di Tutorial DOM</h1>';
+      tutorialDiv.style.backgroundColor = 'yellow';
+   </script>
+
+   <!-- lebih dari 1 element  -->
+   <p class="paragraf">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi, esse.</p>
+   <p class="paragraf">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi, esse.</p>
+   <p class="paragraf">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi, esse.</p>
+
+   <script>
+      var paragrafs = document.getElementsByClassName('paragraf');
+      setInterval(function() {
+         paragrafs[0].style.color = "red";
+         paragrafs[1].style.color = "blue";
+         paragrafs[2].style.color = "green";
+         
+         setTimeout(function() {
+            paragrafs[0].style.color = "blue";
+            paragrafs[1].style.color = "green";
+            paragrafs[2].style.color = "red";
+         }, 1000);
+      }, 2000);
+   </script>
+
+   <!-- membuat element dengan dom api -->
+   <script>
+      const newDiv = document.createElement('div');
+      newDiv.innerHTML = '<h2>Ini adalah elemen baru yang dibuat dengan DOM API</h2>';
+      newDiv.style.backgroundColor = 'lightblue';
+      newDiv.style.padding = '10px';
+      document.body.appendChild(newDiv);
+   </script>
+
+   <!-- menghapus element dengan dom api -->
+   <div id="judul2">wow</div>
+   <script>
+      const judul2 = document.getElementById('judul2');
+      judul2.remove();
+      console.log(judul2); // Masih ada di memori, tapi sudah tidak ada di DOM
+   </script>
+
+   <fieldset>
+      <legend>area ubah warna</legend>
+      <label>warna latar</label>
+      <input type="color" id="bg-color">
+      <br>
+      <label>warna teks</label>
+      <input type="color" id="text-color">
+   </fieldset>
+
+   <script>
+      const bginput = document.getElementById('bg-color');
+      const textinput = document.getElementById('text-color');
+
+      bginput.addEventListener('input', function() {
+         document.body.style.backgroundColor = bginput.value;
+      });
+      textinput.addEventListener('input', function() {
+         document.body.style.color = textinput.value;
+      });
+   </script>
+</body>
+</html>
