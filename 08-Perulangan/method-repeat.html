@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pengulangan method repeat tidak bisa di gunakan di array harus di ubah dahulu ke string </title>
+</head>
+<body>
+    <script>
+        // pengulangan repeat
+        document.writeln("Pengulangan menggunakan repeat<br>");
+        let bahasa = ["HTML", "CSS", "JavaScript", "PHP"];
+
+        // bahasa.repeat(3); // ini akan error karena repeat tidak bisa di gunakan di array harus di ubah dahulu ke string 
+
+        let strBahasa = bahasa.join(", "); // mengubah array menjadi string dengan pemisah koma
+        document.writeln(strBahasa.repeat(3)); // mengulang string sebanyak 3 kali
+
+        // membuat fungsi untuk membuat baris baru
+        function baris() {
+            for(let i=0; i<3; i++){
+                document.writeln("<br>");
+            }
+        }
+
+        baris();    
+
+        // atau bisa juga menggunakan repeat pada string biasa
+        document.writeln("Pengulangan menggunakan repeat pada string biasa<br>");
+
+        let kata = "Belajar JavaScript ";
+        document.writeln(kata.repeat(5)); // mengulang string sebanyak 5 kali
+
+        baris();
+        
+        document.writeln("wow, mudah sekali bukan menggunakan repeat<br>".repeat(29));
+    </script>
+</body>
+</html>
