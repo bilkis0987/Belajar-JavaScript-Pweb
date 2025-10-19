@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>method filter</title>
+</head>
+<body>
+   <script>
+      let angka = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      document.writeln("Array angka: <br>");
+      document.writeln(angka + "<br>");
+      let angkaGenap = angka.filter((item) => {
+         return item % 2 === 0;
+      });
+      document.write("angka genap: <br>");
+      document.writeln(angkaGenap + "<br>");
+
+      let angkaGanjil = angka.filter((item) => {
+         return item % 2 !== 0 ;
+      })
+
+      document.write("angka ganjil: <br>");
+      document.writeln(angkaGanjil + "<br>");
+   </script>
+</body>
+</html>
