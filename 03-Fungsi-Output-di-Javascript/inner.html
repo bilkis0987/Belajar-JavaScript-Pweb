@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contoh innerText vs innerHTML</title>
+</head>
+<body>
+
+    <div id="wadah" style="border: 1px solid blue; padding: 10px; min-height: 50px;">
+        Ini adalah teks awal.
+    </div>
+    
+    <br>
+    
+    <button onclick="gunakanInnerText()">Gunakan innerText</button>
+    
+    <button onclick="gunakanInnerHTML()">Gunakan innerHTML</button>
+
+<script>
+    // 1. Definisikan konten yang akan disuntikkan (memiliki tag HTML)
+    const kontenBaru = "<b>Pesan Penting:</b> Data telah diubah! <span style='color: red;'>Lihat perubahan ini.</span>";
+
+    // 2. Fungsi untuk innerText
+    function gunakanInnerText() {
+        const wadah = document.getElementById('wadah');
+        
+        // innerText mengambil konten sebagai TEKS MURNI
+        wadah.innerText = kontenBaru;
+    }
+
+    // 3. Fungsi untuk innerHTML
+    function gunakanInnerHTML() {
+        const wadah = document.getElementById('wadah');
+        
+        // innerHTML mengambil konten sebagai HTML yang akan dirender
+        wadah.innerHTML = kontenBaru;
+    }
+
+</script>
+</body>
+</html>
