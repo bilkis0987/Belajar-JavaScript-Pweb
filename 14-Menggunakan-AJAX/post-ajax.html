@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Mengirim Data POST dengan AJAX</title>
+    <style>
+        /* Gaya Sederhana untuk feedback */
+        #feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Kirim Data dengan AJAX</h1>
+    
+    <form id="articleForm">
+        <p>
+            <label for="title">Judul Artikel:</label>
+            <input type="text" id="title" placeholder="Masukkan judul artikel" required>
+        </p>
+        <p>
+            <label for="body">Isi Artikel:</label><br>
+            <textarea id="body" placeholder="Tulis isi artikel..." cols="50" rows="10" required></textarea>
+        </p>
+        <input type="submit" value="Kirim" id="submitBtn"/>
+    </form>
+
+    <div id="feedback"></div>
+
+    <script>
+        // Ambil elemen form dan feedback
+        const form = document.getElementById('articleForm');
+        const feedbackDiv = document.getElementById('feedback');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Tambahkan event listener untuk menangani submit form
+        form.addEventListener('submit', function(e) {
+            // Mencegah form melakukan submit default (reload halaman)
+            e.preventDefault(); 
+            sendData();
+        });
+
+        function sendData() {
+            // Tampilkan pesan loading
+            feedbackDiv.className = '';
+            feedbackDiv.innerHTML = 'Mengirim data...';
+            submitBtn.disabled = true; // Nonaktifkan tombol saat mengirim
+
+            var xhr = new XMLHttpRequest();
+            var url = "https://jsonplaceholder.typicode.com/posts";
+
+            var data = JSON.stringify({
+                title: document.getElementById("title").value,
+                body: document.getElementById("body").value,
+                userId: 1
+            });
+
+            xhr.open("POST", url, true);
+            xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+            
+            // Menggunakan addEventListener 'load' lebih modern daripada 'onload'
+            xhr.addEventListener('load', function () {
+                submitBtn.disabled = false; // Aktifkan tombol kembali
+
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    // Berhasil dikirim (jsonplaceholder akan merespons 201 Created)
+                    const response = JSON.parse(this.responseText);
+                    feedbackDiv.className = 'success';
+                    feedbackDiv.innerHTML = '✅ Data Berhasil Terkirim! (ID Baru: ' + response.id + ')';
+                    
+                    // Kosongkan formulir setelah sukses
+                    form.reset(); 
+                    
+                } else {
+                    // Gagal (error status seperti 404, 500, dll.)
+                    feedbackDiv.className = 'error';
+                    feedbackDiv.innerHTML = '❌ Gagal mengirim data. Status: ' + xhr.status;
+                }
+            });
+
+            // Tambahkan event listener untuk penanganan error jaringan
+            xhr.addEventListener('error', function () {
+                submitBtn.disabled = false;
+                feedbackDiv.className = 'error';
+                feedbackDiv.innerHTML = '❌ Terjadi kesalahan jaringan. Cek koneksi internet Anda.';
+            });
+
+            xhr.send(data);
+            // return false tidak diperlukan lagi karena kita sudah menggunakan e.preventDefault()
+        }
+    </script>
+</body>
+</html>
