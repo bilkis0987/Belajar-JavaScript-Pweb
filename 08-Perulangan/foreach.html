@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pengulangan foreach</title>
+</head>
+<body>
+    <script>
+        // pengulangan foreach
+        document.writeln("Pengulangan menggunakan foreach<br>");
+        let bahasa = ["HTML", "CSS", "JavaScript", "PHP"];
+
+        bahasa.forEach(function(item, index){
+            document.writeln((index+1) + " : " + item);
+        });
+
+        // membuat fungsi untuk membuat baris baru
+        function baris() {
+            for(let i=0; i<3; i++){
+                document.writeln("<br>");
+            }
+        }
+
+        baris();    
+
+        // atau bisa juga menggunakan arrow function
+        document.writeln("Pengulangan menggunakan foreach dengan arrow function");
+
+        let pakaian = ["Baju", "Celana", "Sepatu", "Topi"];
+        pakaian.forEach((item, index) => {
+            document.writeln("<br>" + (index+1) + " : " + item);
+        });
+
+        baris();
+        
+        for(i = 0; i < pakaian.length; i++){
+            document.write(i+1,". "+ pakaian[i] + "<br/>");
+        }
+
+        baris();
+
+        // atau bisa juga menggunakan arrow function tanpa parameter index
+        document.writeln("Pengulangan menggunakan foreach dengan arrow function tanpa parameter index");
+
+        let hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+        hari.forEach(item => {
+            document.writeln("<br>" + item);
+        });
+    </script>
+</body>
+</html>
