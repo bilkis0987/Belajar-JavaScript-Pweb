@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>macam macam function di javaScript</title>
+</head>
+<body>
+   <script>
+      // funtion biasa
+      function biasa() {
+         document.write("ini adalah function biasa");
+      }
+
+      // funtion dengan eskpresi
+      const funtionEkspresi = function () {
+         document.write("ini adalah function dengan ekspresi");
+      };
+
+      // function dengan tanda panah
+      const functionTandaPanah = () => {
+         document.write("ini adalah function dengan tanda panah");
+      };
+
+      // function dengan konstruktor
+      const functionKonstruktor = new Function('document.write("ini adalah function dengan konstruktor")');
+      
+      function baris() {
+         document.write("<br>".repeat(3));
+      }
+      // pemanggilan function
+      biasa();
+      baris();
+      funtionEkspresi();
+      baris();
+      functionTandaPanah();
+      baris();
+      functionKonstruktor();
+   </script>
+</body>
+</html>
