@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>variabel pada javascript</title>
+  <script>
+    // let variabel bisa di ubah dan bisa di isi ulang
+    let p = "aku";
+    p = "saya"; 
+    let nama = p + " bilkis"; // ini tipe data string
+
+    alert("hallo "+nama);
+
+    // const variabel tidak bisa di ubah akan menyebabkan eror
+    // const q = "aku ";
+    // q = "saya";
+    // console.log(q + "laki laki");
+    
+    // varabel tanpa kata kunci
+    umur = 17 ; // ini tipe data interger (bilangan bulat)
+    document.write(nama +" umur " +umur +"<br>");
+    
+    // variabel bernilai undefined (belum ditentukan)
+    let wa ;
+    document.write( wa);
+    
+    // ini tipe data boolean
+    pelajar = true ;
+    console.log(pelajar);
+    
+    let size = 1.3; // ini tipe data float (bilangan pecahan)
+    console.log("ukuran vs code " + size +" gb")
+    
+    // Menghapus Variabel dengan fungsi delete 
+    materi ="saya sedang mempelajari javascript";
+    console.log(materi);
+    delete materi;
+    materi = "saya belajar pweb";
+    console.log(materi);
+    
+    // cara melihat tipe data dengan fungsi typeof
+    console.log(nama,typeof nama);
+    console.log(umur,typeof umur);
+    console.log(pelajar,typeof pelajar);
+    console.log(size,typeof size);
+    
+    // ini tipe data objek
+    const siswa = {
+            name: "bilkis",
+            age: 17,
+            pelajarr: true
+        };
+        console.log( siswa);
+        console.log("Tipe Data:", typeof siswa);
+  </script>
+</head>
+<body>
+    
+</body>
+</html>
