@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>menambahkan data ke dalam array</title>
+</head>
+<body>
+    <script>
+        let devices = ["hp ", " laptop ", " tablet "];
+        document.write("data sebelum di tambah: " + devices + "<br>");
+        devices.push(" smartwatch ", " smarttv ");
+        document.write("data setelah di tambah: " + devices + "<br>");
+        // menambahkan data di index tertentu
+        devices[6] = " kamera ";
+        document.write("data setelah di tambah: " + devices + "<br>");
+        document.write("<br>data terakhir: " + devices[devices.length -1] + "<br>");
+        document.write("jumlah data: " + devices.length);
+
+        // menambahkan data di awal array
+        devices.unshift(" printer ");
+        document.write("<br>data setelah di tambah di awal: " + devices + "<br>");
+        document.write("jumlah data: " + devices.length);
+    </script>
+</body>
+</html>
