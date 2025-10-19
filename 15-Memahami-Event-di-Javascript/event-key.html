@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>event-key</title>
+</head>
+<body>
+    <h1 id="keydown"></h1>
+    <h1 id="keypres"></h1>
+    <h1 id="keyup"></h1>
+
+    <script>
+        const keydown = document.getElementById("keydown");
+        const keypres = document.getElementById("keypres");
+        const keyup = document.getElementById("keyup");
+
+        document.addEventListener("keydown", function(event) {
+            keydown.innerHTML = `menekan : ${event.key}`;
+        });
+
+        document.addEventListener("keypress", function(event) {
+            keypres.innerHTML = `menahan : ${event.key}`;
+        });
+
+        document.addEventListener("keyup", function(event) {
+            keyup.innerHTML = `melepas : ${event.key}`;
+        });
+    </script>
+</body>
+</html>
