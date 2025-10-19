@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>random-mutlak javascript</title>
+</head>
+<body>
+   <script>
+      // Fungsi untuk mendapatkan angka acak dalam rentang tertentu
+      function getRandomInRange(min, max) {
+         return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      // Contoh penggunaan fungsi
+      const min = 1;
+      const max = 100;
+      const randomNum = getRandomInRange(min, max);
+      document.write(`Angka acak antara ${min} dan ${max}: ${randomNum} <br>`);
+
+      // Menggunakan Math.abs untuk mendapatkan nilai mutlak
+      const negativeNum = -50;
+      const absoluteNum = Math.abs(negativeNum);
+      document.write(`Nilai mutlak dari ${negativeNum} adalah: ${absoluteNum}`);
+   </script>
+</body>
+</html>
