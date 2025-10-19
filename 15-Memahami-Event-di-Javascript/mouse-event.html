@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mouse-event</title>
+</head>
+<body>
+    <button id="over">b over</button>
+    <button id="enter">b enter</button>
+    <button id="out">b out</button>
+
+    <script>
+        const over = document.getElementById("over");
+        const enter = document.getElementById("enter");
+        const out = document.getElementById("out");
+
+        over.addEventListener("mouseover", function(event){
+            over.style.backgroundColor = "red";
+            event.target.innerText = "mouse over";
+        });
+
+        enter.addEventListener("mouseenter", function(){
+            enter.style.backgroundColor = "blue";
+            enter.innerText = "mouse enter";
+        });
+
+        out.addEventListener("mouseout", function(){
+            out.style.backgroundColor = "green";
+            out.innerText = "mouse out";
+        });
+    </script>
+</body>
+</html>
