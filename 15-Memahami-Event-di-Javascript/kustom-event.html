@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kustom-event</title>
+</head>
+<body>
+    <h1 style="background-color: greenyellow; display: none;" id="hasil">pendaftaran anda berhasil</h1>
+    <button id="myButton">daftar sekarang</button>
+
+    <script>
+        const button = document.getElementById('myButton');
+        const hasil = document.getElementById('hasil');
+
+        const eventBaru = new Event('daftar-berhasil');
+
+        document.addEventListener('daftar-berhasil', function() {
+            hasil.style.display = 'flex';
+            hasil.style.justifyContent = 'center';
+            hasil.style.alignItems = 'center';
+        });
+        button.addEventListener('click', function() {
+            document.dispatchEvent(eventBaru);
+        })
+    </script>
+</body>
+</html>
