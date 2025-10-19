@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>penulisan javsascript di atribut</title>
+  <style>
+    div {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      margin: 80px;
+      padding: 30px;
+      background-color: aqua;
+      border-radius: 20px;
+      border: solid;
+    }
+
+    input,fieldset {
+      border-radius: 5px;
+      
+    }
+
+  </style>
+</head>
+<body>
+  <div>
+    <fieldset>
+      <legend>form menhitung nama anda </legend>
+      <input type="text" onkeyup="document.getElementById('counter').innerText = this.value.replace(/\s/g, '').length" placeholder="masukan nama anda">
+      <p>panjang: <span id="counter">0</span> karakter nama anda</p>
+    </fieldset>
+    <fieldset>
+      <legend>ini menghitung umur anda</legend>
+      <input type="number" id="input_tahun_lahir" placeholder="masukan tahun lahir" onkeyup="hitungUmur()">
+      <p>umur anda saat ini: <span id="hasil_umur">0</span> tahun</p>
+    </fieldset>
+  </div>
+  </body>
+  <script>
+    function hitungUmur() {
+      let tanggalSaatIni = new Date();
+      
+      let tahunSaatIni = tanggalSaatIni.getFullYear()
+      
+      let tahunLahir = Number(document.getElementById('input_tahun_lahir').value)
+
+      if (tahunLahir > 0) {
+        let umur = tahunSaatIni - tahunLahir;
+        document.getElementById('hasil_umur').innerText = umur
+      }
+      else if (tahunLahir === 0 || tahunLahir === "") {
+        document.getElementById('hasil_umur').innerText = 0;
+      }
+      else {
+        document.getElementById('hasil_umur').innerText = 'umur tidak valid'
+      }
+    }
+    
+  </script>
+</html>
