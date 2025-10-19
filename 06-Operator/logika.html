@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>logika</title>
+  </head>
+  <body>
+    <script>
+      var saya = 19;
+      var kamu = 18;
+
+      var benar = saya > kamu;
+      var salah = saya < kamu;
+
+      // operator && (and)
+      var hasil = benar && salah;
+      document.writeln(`${benar} && ${salah} = ${hasil} <br>`);
+
+      // operator || (or)
+      var hasil = benar || salah;
+      document.writeln(`${benar} || ${salah} = ${hasil} <br>`);
+
+      // operator ! (not)
+      var hasil = !benar;
+      document.writeln(`!${benar} = ${hasil} <br>`);
+    </script>
+  </body>
+</html>
