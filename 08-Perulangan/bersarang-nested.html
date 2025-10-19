@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pengulangan nested bersarang</title>
+</head>
+<body>
+    <script>
+        for(let i = 1; i <= 5; i++) {
+            document.writeln('Perulangan ke ' + i + '<br>');
+
+            for(let j = 1; j <= 3; j++) {
+                document.writeln('-    Perulangan ke ' + j + '<br>');
+            }
+        }
+
+        document.writeln('<hr>');
+        
+        for(let i = 0; i < 10; i++){
+            for(let j = 0; j < 10; j++){
+                document.write("Perulangan ke " + i + "," + j +"---");
+            }
+        }       
+        
+        document.writeln('<hr>');
+
+        var ulangi = 10
+var counter = 10;
+
+while (ulangi) {
+    counter--;
+    var bintang = "*".repeat(counter) + "<br>";
+    document.write(counter + ": " + bintang);
+    ulangi--;
+}
+
+for(let i = 10; i > 0; i--){
+    var bintang = "*".repeat(i) + "<br>";
+    }
+    </script>
+</body>
+</html>
