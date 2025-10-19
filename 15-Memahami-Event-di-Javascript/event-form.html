@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>event-form</title>
+</head>
+<body>
+    <form action="" method="post" id="form-login">
+        <fieldset>
+            <legend>Login Form</legend>
+            <label for="username">Username: </label>
+            <input type="text" name="username" id="username" required>
+            <br><br>
+            <label for="password">Password: </label>
+            <input type="password" name="password" id="password" required>
+            <br><br>
+            <P id="feedback"></P>
+            <button type="submit">Login</button>
+            <button type="reset">ilang</button>
+        </fieldset>
+    </form>
+
+    <script>
+        const formLogin = document.getElementById('form-login');
+        const feedback = document.getElementById('feedback');
+
+        formLogin.addEventListener('submit', function(event) {
+            event.preventDefault();
+            feedback.innerHTML = 'selamt anda berhasil login dengan username ' + formLogin.username.value;
+        });
+
+        formLogin.addEventListener('reset', function(event) {
+            feedback.innerHTML = '';
+        })
+    </script>
+</body>
+</html>
