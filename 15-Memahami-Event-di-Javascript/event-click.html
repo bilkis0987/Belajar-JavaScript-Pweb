@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>event-click</title>
+</head>
+<body>
+    <button onclick="sayhello()">klik saya</button>
+    <button id="nama">nama saya</button>
+
+    <script>
+        function sayhello() {
+            alert("hello world")
+        }
+
+        const nama = document.getElementById("nama");
+        nama.addEventListener("click", function() {
+            alert("nama saya BILKIS")
+        })
+    </script>
+</body>
+</html>
