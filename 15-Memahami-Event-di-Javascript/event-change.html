@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>event-change</title>
+</head>
+<body>
+    <div id="info"></div>
+    <label>pilih bahasa</label>
+    <select name="bahasa" id="bahasa">
+        <option value="javascript">javascript</option>
+        <option value="php">php</option>
+        <option value="python">python</option>
+        <option value="ruby">ruby</option>
+        <option value="java">java</option>
+        <option value="c#">c#</option>
+        <option value="c++">c++</option>
+        <option value="go">go</option>
+        <option value="swift">swift</option>
+        <option value="kotlin">kotlin</option>
+    </select>
+
+    <script>
+        const bahasa = document.getElementById("bahasa");
+        const info = document.getElementById("info");
+
+        bahasa.addEventListener("change", function() {
+            info.innerHTML = "kamu memilih bahasa " + bahasa.value;
+        })
+    </script>
+</body>
+</html>
