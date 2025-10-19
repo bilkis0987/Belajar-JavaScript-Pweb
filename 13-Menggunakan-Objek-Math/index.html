@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Fungsi Logaritma, Pangkat, dan Eksponensial di Javascript</title>
+</head>
+<body>
+   <script>
+      // penjelasan fungsi logaritma, pangkat, dan eksponensial di Javascript
+      // logaritma adalah kebalikan dari eksponensial yang merupakan operasi matematika yang digunakan untuk menentukan pangkat dari suatu bilangan pokok
+      // pangkat adalah operasi matematika yang digunakan untuk mengalikan suatu bilangan dengan dirinya sendiri sebanyak n kali
+      // eksponensial adalah operasi matematika yang digunakan untuk menghitung nilai dari suatu bilangan pokok yang dipangkatkan dengan suatu bilangan eksponen
+      // dalam javascript, kita dapat menggunakan objek Math untuk melakukan operasi logaritma, pangkat, dan eksponensial
+      // berikut adalah beberapa fungsi yang dapat digunakan:
+      // Math.log(x) : mengembalikan nilai logaritma natural (basis e) dari x
+      // Math.log10(x) : mengembalikan nilai logaritma basis 10 dari x
+      // Math.log2(x) : mengembalikan nilai logaritma basis 2
+      // Math.pow(base, exponent) : mengembalikan nilai dari base yang dipangkatkan dengan exponent
+      // Math.exp(x) : mengembalikan nilai dari e yang dipangkatkan dengan x
+      // contoh penggunaan fungsi logaritma, pangkat, dan eksponensial di javascript
+      let x = 10;
+      let logNatural = Math.log(x);
+      let logBase10 = Math.log10(x);
+      let logBase2 = Math.log2(x);
+      let base = 2;
+      let exponent = 3;
+      let power = Math.pow(base, exponent);
+      let exp = Math.exp(1);
+      document.write(`Logaritma natural dari ${x} adalah ${logNatural}<br>`);
+      document.write(`Logaritma basis 10 dari ${x} adalah ${logBase10}<br>`);
+      document.write(`Logaritma basis 2 dari ${x} adalah ${logBase2}<br>`);
+      document.write(`${base} pangkat ${exponent} adalah ${power}<br>`);
+      document.write(`e pangkat 1 adalah ${exp}`);
+      // output:
+      // Logaritma natural dari 10 adalah 2.302585092994046
+      // Logaritma basis 10 dari 10 adalah 1
+      // Logaritma basis 2 dari 10 adalah 3.321928094887362
+      // 2 pangkat 3 adalah 8
+      // e pangkat 1 adalah 2.718281828459045
+
+   </script>
+</body>
+</html>
