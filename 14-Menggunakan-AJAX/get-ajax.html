@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>belajar ajax dasar</title>
+</head>
+<body>
+   <h1>Belajar AJAX JS</h1>
+<div id="hasil"></div>
+<button onclick="loadContent()">Tampilkan Data User GitHub</button>
+
+<script>
+    function loadContent() {
+        var xhr = new XMLHttpRequest();
+        // Menggunakan GitHub API untuk data user
+        var url = "https://api.github.com/users/bilkis0987"; 
+        
+        document.getElementById("hasil").innerHTML = "Memuat data..."; 
+
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                // 1. Parsing JSON
+                var data = JSON.parse(xhr.responseText);
+                
+                // 2. Membangun Output HTML
+                var output = "<div>";
+                
+                // Ambil URL foto profil (avatar_url) dan tampilkan di elemen <img>
+                output += "<img src='" + data.avatar_url + "' alt='Foto Profil' style='width:100px; height:100px; border-radius:50%; margin-bottom: 10px;'>";
+                
+                // Detail lainnya
+                output += "<h2>User: " + data.login + "</h2>";
+                output += "<p>Nama Lengkap: " + data.name + "</p>";
+                output += "<p>Followers: " + data.followers + "</p>";
+                output += "<p>Bio: " + data.bio + "</p>";
+                output += "</div>";
+                
+                // 3. Menampilkan hasil
+                document.getElementById("hasil").innerHTML = output;
+                
+            } else if (xhr.readyState === 4) {
+                // Menampilkan pesan error jika terjadi kegagalan (status 404, 403, dll.)
+                document.getElementById("hasil").innerHTML = "Gagal memuat data. Status: " + xhr.status + ". Pastikan URL API sudah benar.";
+            }
+        };
+
+        xhr.open("GET", url, true);
+        xhr.send();
+    }
+</script>
+</body>
+</html>
