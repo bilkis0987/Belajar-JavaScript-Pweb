@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>percabangan switch csae</title>
+  </head>
+  <body>
+    <script>
+      var jawab = prompt("masukan angka 1-5 untuk mendapatkan hadiah acak");
+      var hadiah = "";
+
+      switch (jawab) {
+        case "1":
+          hadiah = "selamat anda mendapatkan PS 5";
+          break;
+        case "2":
+          hadiah = "selamat anda mendapatkan PS 4";
+          break;
+        case "3":
+          hadiah = "selamat anda mendapatkan PS 3";
+          break;
+        case "4":
+          hadiah = "selamat anda mendapatkan PS 2";
+          break;
+        case "5":
+          hadiah = "selamat anda mendapatkan PS 1";
+          break;
+      }
+
+      if (hadiah == "") {
+        document.writeln("anda belum memasukan angka");
+      } else {
+        document.writeln(`${hadiah}`);
+      }
+
+      var nilai = prompt("input nilai");
+      var grade = "";
+
+      // switch(true){
+      //     case nilai < 90:
+      //         grade = "A";
+      //         break;
+      //     case nilai < 80:
+      //         grade = "B+";
+      //         break;
+      //     case nilai < 70:
+      //         grade = "B";
+      //         break;
+      //     case nilai < 60:
+      //         grade = "C+";
+      //         break;
+      //     case nilai < 50:
+      //         grade = "C";
+      //         break;
+      //     case nilai < 40:
+      //         grade = "D";
+      //         break;
+      //     case nilai < 30:
+      //         grade = "E";
+      //         break;
+      //     default:
+      //         grade = "F";
+      // }
+    </script>
+  </body>
+</html>
