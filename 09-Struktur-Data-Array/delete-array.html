@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>menghapus data pada array</title>
+</head>
+<body>
+    <script>
+        let bunga = [" mawar ", " melati ", " anggrek ", " tulip ", " matahari ",
+        " kenanga ", " krisan "];
+        document.write("Sebelum dihapus: " + bunga + "<br>");
+        
+        // menghapus index tertentu pada array
+        //parameter pertama index berapa, parameter kedua jumlah data yang dihapus
+        bunga.splice(2,1); 
+        document.write("setelah dihapus: " + bunga + "<br>");
+        
+        //menghapus data array pada index ke 1
+        delete bunga[1];
+        document.write("setelah dihapus: " + bunga);
+        
+        //menghapus data array pada index terakhir
+        bunga.pop()
+        document.write("<br>setelah dihapus index terakhir: " + bunga);
+        
+        //menghapus data array pada index pertama
+        bunga.shift()
+        document.write("<br>setelah dihapus index pertama: " + bunga);
+    </script>
+</body>
+</html>
