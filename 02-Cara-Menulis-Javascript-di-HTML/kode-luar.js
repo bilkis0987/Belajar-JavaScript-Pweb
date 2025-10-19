@@ -1,0 +1,1 @@
+document.write("ini kode luar file");
